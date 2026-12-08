@@ -14,14 +14,12 @@ Many great accounts on Bluesky aren't bridged to the Fediverse yet. For example 
 Bluesky, December 2026):
 
 - [Alexandria Ocasio-Cortez](https://bsky.app/profile/aoc.bsky.social) (2.2M followers)
-- [The Onion](https://bsky.app/profile/theonion.com) (1.4M followers)
 - [Stephen King](https://bsky.app/profile/stephenking.bsky.social) (1.1M followers)
 - [Hank Green](https://bsky.app/profile/hankgreen.bsky.social) (848k followers)
 - [The Guardian](https://bsky.app/profile/theguardian.com) (804k followers)
 - [Barack Obama](https://bsky.app/profile/barackobama.bsky.social) (650k followers)
 - [Timothy Snyder](https://bsky.app/profile/timothysnyder.bsky.social) (487k followers)
 - [Lula](https://bsky.app/profile/lulaoficialbluesky.bsky.social) (303k followers)
-- [Yanis Varoufakis](https://bsky.app/profile/yanisvaroufakis.bsky.social) (45k followers)
 - [Maria Ressa](https://bsky.app/profile/mariaressa.bsky.social) (37k followers)
 - [Lawrence Lessig](https://bsky.app/profile/lessig.bsky.social) (17k followers)
 - [Man Who Has It All](https://bsky.app/profile/manwhohasitall.bsky.social) (5.7k followers)
