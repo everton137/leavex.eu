@@ -17,6 +17,7 @@ Die Vision geht jedoch weit über reine Online-Aktivitäten hinaus. Über diese 
 * **Politikerinnen, Politiker und Entscheidungsträger direkt kontaktieren**, um konkretes Handeln einzufordern.
 * **Unterschriften persönlich vor Ort sammeln**, um breite Unterstützung sichtbar zu machen.
 * **Bewusstsein für die Gefahren von _Desinformationskampagnen_** und deren Auswirkungen auf demokratische Gesellschaften schaffen.
+* **Das offene soziale Netz zusammenbringen**: Wenn Sie auf Bluesky sind, [bauen Sie die Brücke](/de/bridge/), damit Menschen auf Mastodon und im restlichen Fediverse Ihnen ebenfalls folgen können.
 
 ## Präsentation beim Netzpolitischen Abend der Digitalen Gesellschaft in Berlin
 **Datum:** 4. März 2025. Details [hier](https://digitalegesellschaft.de/2025/02/144-netzpolitischer-abend/), Folien [hier](https://slides.com/everton137/deck-fc2ce7).

@@ -4,6 +4,11 @@
   weight = 20
 
 [[main]]
+  name = "Brücke"
+  pageRef = "bridge"
+  weight = 25
+
+[[main]]
   name = "Über uns"
   pageRef = "about"
   weight = 30

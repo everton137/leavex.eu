@@ -1,0 +1,35 @@
+# Site strings. Congo's own strings come from themes/congo/i18n; these are merged with them.
+
+bridge:
+  # Layout (layouts/bridge/single.html)
+  button: "Build the bridge on Bluesky"
+  instruction: "On the page that opens, tap <strong>Follow</strong>. That's it."
+  toggle: "I want to check my account first"
+  label: "Your name or @ on Bluesky"
+  check: "Check"
+  note: "What you type is searched in Bluesky's public directory, just like a search inside the app."
+  accounts_found: "Accounts found"
+
+  # Script (assets/js/bridge.js). {handle} and {page} are filled in by the script.
+  js:
+    fallback: "You can still build the bridge with the button above."
+    empty: "Type your name or your @ on Bluesky."
+    searching: "Searching…"
+    not_found: "We couldn't find @{handle}. Check the @, or start typing your name and pick your picture from the list."
+    unreachable: "We can't reach Bluesky right now."
+    checking: "Checking the account…"
+    check_failed: "We couldn't check the account right now."
+    address_label: "Your Fediverse address:"
+    original_address_label: "Original Fediverse address:"
+    fediverse_status: "This is a Fediverse account that already shows up on Bluesky through the bridge. Nothing to do."
+    bridged: "This account is already bridged. Nothing else to do."
+    # "This account isn't bridged" + emphasized "yet" + "."
+    not_bridged_before: "This account isn't bridged "
+    not_bridged_em: "yet"
+    not_bridged_after: "."
+    copy: "Copy address"
+    copied: "Copied!"
+    copy_failed: "Couldn't copy"
+    ask_prefix: "Not your account? "
+    ask_link: "Ask them on Bluesky"
+    ask_text: "Hi @{handle}! People on the Fediverse would love to follow you! One follow of @ap.brid.gy bridges your account. More details: {page}"

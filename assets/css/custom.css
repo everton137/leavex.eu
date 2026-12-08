@@ -633,6 +633,7 @@ html.dark .bridge-intro a { color: rgb(var(--color-primary-400)); }
   text-decoration-color: var(--bridge-accent);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
+  text-align: start;
   cursor: pointer;
 }
 .bridge-toggle::after { content: ' ▾'; }

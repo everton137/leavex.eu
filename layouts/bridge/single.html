@@ -19,19 +19,38 @@
 
   {{/* Primary action: just a link. Works with no typing and without JavaScript. */}}
   <div class="bridge-primary-action">
-    <a class="bridge-button" href="https://bsky.app/profile/ap.brid.gy">Build the bridge on Bluesky</a>
-    <p class="bridge-instruction">On the page that opens, tap <strong>Follow</strong>. That's it.</p>
+    <a class="bridge-button" href="https://bsky.app/profile/ap.brid.gy">{{ i18n "bridge.button" }}</a>
+    <p class="bridge-instruction">{{ i18n "bridge.instruction" | safeHTML }}</p>
   </div>
 
-  {{/* Secondary action: only shown with JavaScript (bridge.js removes "hidden"). */}}
-  <section class="bridge-check" id="check" data-page-url="{{ .Permalink }}" hidden>
+  {{/* Secondary action: only shown with JavaScript (bridge.js removes "hidden").
+       The script's messages come from i18n (bridge.js.*), passed as JSON in data-strings. */}}
+  {{ $jsKeys := slice
+    "fallback" "empty" "searching" "not_found" "unreachable" "checking" "check_failed"
+    "address_label" "original_address_label" "fediverse_status" "bridged"
+    "not_bridged_before" "not_bridged_em" "not_bridged_after"
+    "copy" "copied" "copy_failed" "ask_prefix" "ask_link" "ask_text"
+  }}
+  {{ $strings := dict "button" (i18n "bridge.button") }}
+  {{ range $jsKeys }}
+    {{ $value := i18n (printf "bridge.js.%s" .) }}
+    {{ if not $value }}{{ warnf "[bridge] missing i18n string bridge.js.%s for %s" . $.Lang }}{{ end }}
+    {{ $strings = merge $strings (dict . $value) }}
+  {{ end }}
+  <section
+    class="bridge-check"
+    id="check"
+    data-page-url="{{ .Permalink }}"
+    data-strings="{{ $strings | jsonify }}"
+    hidden
+  >
     <button class="bridge-toggle" type="button" aria-expanded="false" aria-controls="check-panel">
-      I want to check my account first
+      {{ i18n "bridge.toggle" }}
     </button>
 
     <div id="check-panel" class="bridge-panel" hidden>
       <form id="lookup" role="search" autocomplete="off">
-        <label for="account-input" class="bridge-label">Your name or @ on Bluesky</label>
+        <label for="account-input" class="bridge-label">{{ i18n "bridge.label" }}</label>
         <div class="bridge-lookup-row">
           <div class="bridge-combo">
             <input
@@ -48,12 +67,12 @@
               spellcheck="false"
               placeholder="maria.bsky.social"
             />
-            <ul id="suggestions" class="bridge-suggestions" role="listbox" aria-label="Accounts found" hidden></ul>
+            <ul id="suggestions" class="bridge-suggestions" role="listbox" aria-label="{{ i18n "bridge.accounts_found" }}" hidden></ul>
           </div>
-          <button class="bridge-secondary-button" type="submit">Check</button>
+          <button class="bridge-secondary-button" type="submit">{{ i18n "bridge.check" }}</button>
         </div>
         <p id="lookup-note" class="bridge-note">
-          What you type is searched in Bluesky's public directory, just like a search inside the app.
+          {{ i18n "bridge.note" }}
         </p>
       </form>
 

@@ -1,4 +1,5 @@
 // Bluesky ⇄ Fediverse bridge helper for /bridge/. Loaded only by layouts/bridge/single.html.
+// All visible text comes from the page (see STRINGS below), so this file has no language in it.
 // Links like #fediverse open that question.
 const target = location.hash && document.getElementById(location.hash.slice(1));
 if (target instanceof HTMLDetailsElement) target.open = true;
@@ -9,7 +10,6 @@ const BRIDGE_URL = 'https://bsky.app/profile/ap.brid.gy';
 const FEDIVERSE_BRIDGE_DOMAIN = 'bsky.brid.gy';
 // Handles of Fediverse accounts bridged into Bluesky end with this.
 const FEDIVERSE_SUFFIX = '.ap.brid.gy';
-const FALLBACK = 'You can still build the bridge with the button above.';
 // Bluesky's "share" link: opens the post composer with the text filled in.
 const COMPOSE_URL = 'https://bsky.app/intent/compose';
 
@@ -24,6 +24,12 @@ const result = document.getElementById('result');
 
 root.hidden = false;
 const PAGE_URL = root.dataset.pageUrl || location.href.split('#')[0];
+
+// Messages in the page's language, from i18n/<lang>.yaml (bridge.js.*) via the layout.
+const STRINGS = JSON.parse(root.dataset.strings || '{}');
+/** Message by key, with {name} placeholders filled in from vars. */
+const t = (key, vars = {}) =>
+  (STRINGS[key] ?? key).replace(/\{(\w+)\}/g, (match, name) => (name in vars ? vars[name] : match));
 
 toggle.addEventListener('click', () => {
   const isOpen = toggle.getAttribute('aria-expanded') === 'true';
@@ -93,7 +99,7 @@ function renderBridgeButton() {
   const a = document.createElement('a');
   a.className = 'bridge-button';
   a.href = BRIDGE_URL;
-  a.textContent = 'Build the bridge on Bluesky';
+  a.textContent = t('button');
   return a;
 }
 
@@ -115,15 +121,13 @@ function renderStatus(...parts) {
 
 /** "Not your account?" link: a Bluesky post asking the account to bridge. */
 function renderAskLink(account) {
-  const text =
-    `Hi @${account.handle}! People on the Fediverse would love to follow you! ` +
-    `One follow of @${BRIDGE_ACCOUNT} bridges your account. More details: ${PAGE_URL}`;
+  const text = t('ask_text', { handle: account.handle, page: PAGE_URL });
   const p = document.createElement('p');
   p.className = 'bridge-ask';
   const a = document.createElement('a');
   a.href = `${COMPOSE_URL}?${new URLSearchParams({ text })}`;
-  a.textContent = 'Ask them on Bluesky';
-  p.append('Not your account? ', a);
+  a.textContent = t('ask_link');
+  p.append(t('ask_prefix'), a);
   return p;
 }
 
@@ -142,13 +146,13 @@ function renderAddress(label, address) {
     const copy = document.createElement('button');
     copy.type = 'button';
     copy.className = 'bridge-secondary-button bridge-copy';
-    copy.textContent = 'Copy address';
+    copy.textContent = t('copy');
     copy.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(address);
-        copy.textContent = 'Copied!';
+        copy.textContent = t('copied');
       } catch {
-        copy.textContent = "Couldn't copy";
+        copy.textContent = t('copy_failed');
       }
     });
     parts.push(copy);
@@ -259,12 +263,12 @@ form.addEventListener('submit', async (e) => {
   closeList();
   let handle = input.value.trim().replace(/^@/, '').toLowerCase();
   if (!handle) {
-    showMessage('Type your name or your @ on Bluesky.');
+    showMessage(t('empty'));
     return;
   }
   // "maria" becomes "maria.bsky.social", the most common format.
   if (!handle.includes('.')) handle += '.bsky.social';
-  showMessage('Searching…');
+  showMessage(t('searching'));
   result.replaceChildren();
   try {
     const account = await xrpc('app.bsky.actor.getProfile', { actor: handle });
@@ -272,8 +276,8 @@ form.addEventListener('submit', async (e) => {
   } catch (err) {
     showMessage(
       err.status === 400 || err.status === 404
-        ? `We couldn't find @${handle}. Check the @, or start typing your name and pick your picture from the list. ${FALLBACK}`
-        : `We can't reach Bluesky right now. ${FALLBACK}`,
+        ? `${t('not_found', { handle })} ${t('fallback')}`
+        : `${t('unreachable')} ${t('fallback')}`,
     );
   }
 });
@@ -292,13 +296,13 @@ async function selectAccount(account) {
     showMessage('');
     result.replaceChildren(
       renderWho(account),
-      ...renderAddress('Original Fediverse address:', `@${user}@${instance.join('.')}`),
-      renderStatus('This is a Fediverse account that already shows up on Bluesky through the bridge. Nothing to do.'),
+      ...renderAddress(t('original_address_label'), `@${user}@${instance.join('.')}`),
+      renderStatus(t('fediverse_status')),
     );
     return;
   }
 
-  showMessage('Checking your account…');
+  showMessage(t('checking'));
 
   let isBridged;
   try {
@@ -306,16 +310,16 @@ async function selectAccount(account) {
     const r = await xrpc('app.bsky.graph.getRelationships', { actor: account.did, others: bridge });
     isBridged = Boolean(r.relationships?.[0]?.following);
   } catch {
-    showMessage(`We couldn't check your account right now. ${FALLBACK}`);
+    showMessage(`${t('check_failed')} ${t('fallback')}`);
     return;
   }
 
   const parts = [
     renderWho(account),
-    ...renderAddress('Your Fediverse address:', `@${account.handle}@${FEDIVERSE_BRIDGE_DOMAIN}`),
+    ...renderAddress(t('address_label'), `@${account.handle}@${FEDIVERSE_BRIDGE_DOMAIN}`),
     isBridged
-      ? renderStatus('This account is already bridged. Nothing else to do.')
-      : renderStatus("This account isn't bridged ", ['yet'], '.'),
+      ? renderStatus(t('bridged'))
+      : renderStatus(t('not_bridged_before'), [t('not_bridged_em')], t('not_bridged_after')),
   ];
   if (!isBridged) parts.push(renderAskLink(account), renderBridgeButton());
 

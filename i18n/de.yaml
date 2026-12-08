@@ -1,0 +1,35 @@
+# Site strings. Congo's own strings come from themes/congo/i18n; these are merged with them.
+
+bridge:
+  # Layout (layouts/bridge/single.html)
+  button: "Brücke auf Bluesky bauen"
+  instruction: "Tippe auf der Seite, die sich öffnet, auf <strong>Folgen</strong>. Das war's."
+  toggle: "Ich möchte zuerst mein Konto prüfen"
+  label: "Dein Name oder @ auf Bluesky"
+  check: "Prüfen"
+  note: "Was du eingibst, wird im öffentlichen Verzeichnis von Bluesky gesucht, genau wie bei einer Suche in der App."
+  accounts_found: "Gefundene Konten"
+
+  # Script (assets/js/bridge.js). {handle} and {page} are filled in by the script.
+  js:
+    fallback: "Du kannst die Brücke trotzdem mit dem Button oben bauen."
+    empty: "Gib deinen Namen oder dein @ auf Bluesky ein."
+    searching: "Suche läuft…"
+    not_found: "Wir konnten @{handle} nicht finden. Prüfe das @ oder fang an, deinen Namen zu tippen, und wähle dein Bild aus der Liste."
+    unreachable: "Bluesky ist gerade nicht erreichbar."
+    checking: "Konto wird geprüft…"
+    check_failed: "Wir konnten das Konto gerade nicht prüfen."
+    address_label: "Deine Fediverse-Adresse:"
+    original_address_label: "Ursprüngliche Fediverse-Adresse:"
+    fediverse_status: "Das ist ein Fediverse-Konto, das über die Brücke schon auf Bluesky zu sehen ist. Nichts zu tun."
+    bridged: "Dieses Konto ist schon über die Brücke verbunden. Sonst ist nichts zu tun."
+    # "Dieses Konto ist" + emphasized "noch nicht" + "verbunden."
+    not_bridged_before: "Dieses Konto ist "
+    not_bridged_em: "noch nicht"
+    not_bridged_after: " über die Brücke verbunden."
+    copy: "Adresse kopieren"
+    copied: "Kopiert!"
+    copy_failed: "Kopieren fehlgeschlagen"
+    ask_prefix: "Nicht dein Konto? "
+    ask_link: "Frag auf Bluesky nach"
+    ask_text: "Hallo @{handle}! Viele Leute im Fediverse würden dir gerne folgen! Ein Follow von @ap.brid.gy verbindet dein Konto. Mehr dazu: {page}"
