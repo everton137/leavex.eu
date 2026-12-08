@@ -20,6 +20,7 @@ Bluesky, December 2026):
 - [The Guardian](https://bsky.app/profile/theguardian.com) (804k followers)
 - [Barack Obama](https://bsky.app/profile/barackobama.bsky.social) (650k followers)
 - [Timothy Snyder](https://bsky.app/profile/timothysnyder.bsky.social) (487k followers)
+- [Lula](https://bsky.app/profile/lulaoficialbluesky.bsky.social) (303k followers)
 - [Yanis Varoufakis](https://bsky.app/profile/yanisvaroufakis.bsky.social) (45k followers)
 - [Maria Ressa](https://bsky.app/profile/mariaressa.bsky.social) (37k followers)
 - [Lawrence Lessig](https://bsky.app/profile/lessig.bsky.social) (17k followers)
@@ -48,6 +49,11 @@ address looks like this: <span class="bridge-example-address">@maria.bsky.social
 Bluesky and the Fediverse are both part of the open social web: alternatives to the Big Tech social
 networks. Many people left the big platforms looking for the same thing, and ended up on different
 sides. The bridge lets them talk to each other instead of staying apart.
+</p>
+<p>
+Bluesky, Mastodon and the rest of the open social web work best as parts of one ecosystem, not as
+rivals. More on this in
+<a href="https://blog.eza.link/political-communication-as-public-infrastructure-notes-from-the-european-social-launch/">Political communication as public infrastructure</a>.
 </p>
 <p>
 And the Fediverse is big: according to <a href="https://fedidb.org/">FediDB</a>, it has almost
