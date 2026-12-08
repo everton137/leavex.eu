@@ -33,7 +33,7 @@ Bluesky and Mastodon are different networks that speak different "languages".
 [Bridgy Fed](https://fed.brid.gy) is a bridge that translates between them.
 
 When you follow **@ap.brid.gy** on Bluesky, the bridge starts showing your profile and
-your posts on the [Fediverse](https://en.wikipedia.org/wiki/Fediverse). Then people on Mastodon can follow you and reply to what you post.
+your posts on the [Fediverse](https://en.wikipedia.org/wiki/Fediverse). Then people on Mastodon can follow you, like, share and reply to what you post.
 
 You keep using Bluesky as always: no new password, no new app, no new account. On the Fediverse, your
 address looks like this: <span class="bridge-example-address">@maria.bsky.social@bsky.brid.gy</span>.

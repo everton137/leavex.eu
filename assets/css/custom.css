@@ -696,6 +696,14 @@ html.dark .bridge-intro a { color: rgb(var(--color-primary-400)); }
 .bridge-copy { margin-top: 0.5rem; min-height: 2.75rem; }
 .bridge-status { font-weight: 700; font-size: 1.1rem; margin: 1rem 0 0; }
 .bridge-result .bridge-button { margin-top: 0.75rem; }
+.bridge-ask { margin: 0.5rem 0 0; }
+.bridge-ask a {
+  font-weight: 600;
+  color: rgb(var(--color-primary-700));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+html.dark .bridge-ask a { color: rgb(var(--color-primary-400)); }
 
 .bridge-example-address { font-weight: 600; overflow-wrap: anywhere; }
 .bridge-faq details { border-bottom: 1px solid var(--bridge-border); }

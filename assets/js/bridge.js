@@ -10,6 +10,8 @@ const FEDIVERSE_BRIDGE_DOMAIN = 'bsky.brid.gy';
 // Handles of Fediverse accounts bridged into Bluesky end with this.
 const FEDIVERSE_SUFFIX = '.ap.brid.gy';
 const FALLBACK = 'You can still build the bridge with the button above.';
+// Bluesky's "share" link: opens the post composer with the text filled in.
+const COMPOSE_URL = 'https://bsky.app/intent/compose';
 
 const root = document.getElementById('check');
 const toggle = root.querySelector('.bridge-toggle');
@@ -21,6 +23,7 @@ const message = document.getElementById('message');
 const result = document.getElementById('result');
 
 root.hidden = false;
+const PAGE_URL = root.dataset.pageUrl || location.href.split('#')[0];
 
 toggle.addEventListener('click', () => {
   const isOpen = toggle.getAttribute('aria-expanded') === 'true';
@@ -94,10 +97,33 @@ function renderBridgeButton() {
   return a;
 }
 
-function renderStatus(text) {
+/** Status line. Strings are text; [text] items are shown emphasized. */
+function renderStatus(...parts) {
   const p = document.createElement('p');
   p.className = 'bridge-status';
-  p.textContent = text;
+  for (const part of parts) {
+    if (typeof part === 'string') {
+      p.append(part);
+    } else {
+      const em = document.createElement('em');
+      em.textContent = part[0];
+      p.append(em);
+    }
+  }
+  return p;
+}
+
+/** "Not your account?" link: a Bluesky post asking the account to bridge. */
+function renderAskLink(account) {
+  const text =
+    `@${account.handle}, people on the Fediverse would love to follow you! ` +
+    `One follow of @${BRIDGE_ACCOUNT} bridges your account. More details: ${PAGE_URL}`;
+  const p = document.createElement('p');
+  p.className = 'bridge-ask';
+  const a = document.createElement('a');
+  a.href = `${COMPOSE_URL}?${new URLSearchParams({ text })}`;
+  a.textContent = 'Ask them on Bluesky';
+  p.append('Not your account? ', a);
   return p;
 }
 
@@ -287,11 +313,11 @@ async function selectAccount(account) {
   const parts = [
     renderWho(account),
     ...renderAddress('Your Fediverse address:', `@${account.handle}@${FEDIVERSE_BRIDGE_DOMAIN}`),
-    renderStatus(
-      isBridged ? 'Your account is already bridged. Nothing else to do.' : "Your account isn't bridged yet.",
-    ),
+    isBridged
+      ? renderStatus('This account is already bridged. Nothing else to do.')
+      : renderStatus("This account isn't bridged ", ['yet'], '.'),
   ];
-  if (!isBridged) parts.push(renderBridgeButton());
+  if (!isBridged) parts.push(renderAskLink(account), renderBridgeButton());
 
   showMessage('');
   result.replaceChildren(...parts);

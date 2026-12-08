@@ -24,7 +24,7 @@
   </div>
 
   {{/* Secondary action: only shown with JavaScript (bridge.js removes "hidden"). */}}
-  <section class="bridge-check" id="check" hidden>
+  <section class="bridge-check" id="check" data-page-url="{{ .Permalink }}" hidden>
     <button class="bridge-toggle" type="button" aria-expanded="false" aria-controls="check-panel">
       I want to check my account first
     </button>
