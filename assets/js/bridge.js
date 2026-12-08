@@ -116,7 +116,7 @@ function renderStatus(...parts) {
 /** "Not your account?" link: a Bluesky post asking the account to bridge. */
 function renderAskLink(account) {
   const text =
-    `@${account.handle}, people on the Fediverse would love to follow you! ` +
+    `Hi @${account.handle}! People on the Fediverse would love to follow you! ` +
     `One follow of @${BRIDGE_ACCOUNT} bridges your account. More details: ${PAGE_URL}`;
   const p = document.createElement('p');
   p.className = 'bridge-ask';
