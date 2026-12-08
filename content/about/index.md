@@ -17,6 +17,7 @@ However, the vision extends far beyond online engagement. Through this platform,
 * **Contact politicians and leaders directly** to advocate for meaningful action.
 * **Gather in-person signatures** to demonstrate widespread support.
 * **Raise awareness** of the dangers of _disinformation campaigns_ and their impact on democratic societies.
+* **Bring the open social web together**: if you are on Bluesky, [just bridge](/bridge/) your account so people on Mastodon and the rest of the Fediverse can follow you too.
 
 ## Presentation at the Digitale Gesellschaft Netzpolitischer Abend, in Berlin
 **Date:** March 4, 2025. Details [here](https://digitalegesellschaft.de/2025/02/144-netzpolitischer-abend/), and slides [here](https://slides.com/everton137/deck-fc2ce7).

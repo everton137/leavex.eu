@@ -1,0 +1,73 @@
+{{ define "main" }}
+<article class="bridge mx-auto max-w-2xl">
+  <header>
+    <h1 class="bridge-title mb-4 mt-8 text-center font-extrabold text-neutral-900 dark:text-neutral">
+      {{ .Title }}
+    </h1>
+
+    {{/* Bluesky ⇄ Fediverse. Decorative: the text says what it means. */}}
+    <p class="bridge-illustration" aria-hidden="true">
+      <svg width="56" height="56" viewBox="0 0 24 24"><path fill="#1185FE" d="M5.202 2.857C7.954 4.922 10.913 9.11 12 11.358c1.087-2.247 4.046-6.436 6.798-8.501C20.783 1.366 24 .213 24 3.883c0 .732-.42 6.156-.667 7.037-.856 3.061-3.978 3.842-6.755 3.37 4.854.826 6.089 3.562 3.422 6.299-5.065 5.196-7.28-1.304-7.847-2.97-.104-.305-.152-.448-.153-.327 0-.121-.05.022-.153.327-.568 1.666-2.782 8.166-7.847 2.97-2.667-2.737-1.432-5.473 3.422-6.3-2.777.473-5.899-.308-6.755-3.369C.42 10.04 0 4.615 0 3.883c0-3.67 3.217-2.517 5.202-1.026"/></svg>
+      <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h15l-4-4M20 15H5l4 4"/></svg>
+      <svg width="56" height="56" viewBox="0 0 24 24"><g stroke-width="1.3" stroke-linecap="round"><line x1="12" y1="3.8" x2="20.18" y2="9.74" stroke="#66cc33"/><line x1="12" y1="3.8" x2="17.05" y2="19.36" stroke="#3399ff"/><line x1="12" y1="3.8" x2="6.95" y2="19.36" stroke="#9933cc"/><line x1="12" y1="3.8" x2="3.82" y2="9.74" stroke="#e8322e"/><line x1="20.18" y1="9.74" x2="17.05" y2="19.36" stroke="#3399ff"/><line x1="20.18" y1="9.74" x2="6.95" y2="19.36" stroke="#9933cc"/><line x1="20.18" y1="9.74" x2="3.82" y2="9.74" stroke="#e8322e"/><line x1="17.05" y1="19.36" x2="6.95" y2="19.36" stroke="#9933cc"/><line x1="17.05" y1="19.36" x2="3.82" y2="9.74" stroke="#e8322e"/><line x1="6.95" y1="19.36" x2="3.82" y2="9.74" stroke="#e8322e"/></g><circle cx="12" cy="3.8" r="1.9" fill="#e8322e"/><circle cx="20.18" cy="9.74" r="1.9" fill="#fbc409"/><circle cx="17.05" cy="19.36" r="1.9" fill="#66cc33"/><circle cx="6.95" cy="19.36" r="1.9" fill="#3399ff"/><circle cx="3.82" cy="9.74" r="1.9" fill="#9933cc"/></svg>
+    </p>
+
+    {{ with .Params.intro }}
+      <p class="bridge-intro">{{ . | markdownify }}</p>
+    {{ end }}
+  </header>
+
+  {{/* Primary action: just a link. Works with no typing and without JavaScript. */}}
+  <div class="bridge-primary-action">
+    <a class="bridge-button" href="https://bsky.app/profile/ap.brid.gy">Build the bridge on Bluesky</a>
+    <p class="bridge-instruction">On the page that opens, tap <strong>Follow</strong>. That's it.</p>
+  </div>
+
+  {{/* Secondary action: only shown with JavaScript (bridge.js removes "hidden"). */}}
+  <section class="bridge-check" id="check" hidden>
+    <button class="bridge-toggle" type="button" aria-expanded="false" aria-controls="check-panel">
+      I want to check my account first
+    </button>
+
+    <div id="check-panel" class="bridge-panel" hidden>
+      <form id="lookup" role="search" autocomplete="off">
+        <label for="account-input" class="bridge-label">Your name or @ on Bluesky</label>
+        <div class="bridge-lookup-row">
+          <div class="bridge-combo">
+            <input
+              id="account-input"
+              class="bridge-input"
+              type="text"
+              inputmode="search"
+              role="combobox"
+              aria-autocomplete="list"
+              aria-expanded="false"
+              aria-controls="suggestions"
+              aria-describedby="lookup-note"
+              autocapitalize="none"
+              spellcheck="false"
+              placeholder="maria.bsky.social"
+            />
+            <ul id="suggestions" class="bridge-suggestions" role="listbox" aria-label="Accounts found" hidden></ul>
+          </div>
+          <button class="bridge-secondary-button" type="submit">Check</button>
+        </div>
+        <p id="lookup-note" class="bridge-note">
+          What you type is searched in Bluesky's public directory, just like a search inside the app.
+        </p>
+      </form>
+
+      <p id="message" class="bridge-message" role="status" aria-live="polite"></p>
+      <div id="result" class="bridge-result" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <div class="prose max-w-none dark:prose-invert">
+    {{ .Content }}
+  </div>
+</article>
+
+{{ $algorithm := site.Params.fingerprintAlgorithm | default "sha256" }}
+{{ $js := resources.Get "js/bridge.js" | js.Build (dict "format" "iife") | resources.Minify | resources.Fingerprint $algorithm }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{ end }}
