@@ -17,6 +17,7 @@ Cependant, la vision de cette initiative va bien au-delà de l’engagement en l
 * **Contacter directement des responsables politiques et des dirigeant·e·s** afin de plaider pour des actions concrètes.
 * **Recueillir des signatures en présentiel** pour démontrer un large soutien.
 * **Sensibiliser aux dangers des _campagnes de désinformation_** et à leurs effets sur les sociétés démocratiques.
+* **Rassembler le web social ouvert** : si vous êtes sur Bluesky, [jetez le pont](/fr/bridge/) pour que les personnes sur Mastodon et le reste du Fédivers puissent aussi vous suivre.
 
 ## Présentation lors de la soirée « Netzpolitischer Abend » de la Digitale Gesellschaft, à Berlin
 **Date :** 4 mars 2025. Détails [ici](https://digitalegesellschaft.de/2025/02/144-netzpolitischer-abend/), diapositives [ici](https://slides.com/everton137/deck-fc2ce7).

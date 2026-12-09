@@ -1,0 +1,35 @@
+# Site strings. Congo's own strings come from themes/congo/i18n; these are merged with them.
+
+bridge:
+  # Layout (layouts/bridge/single.html)
+  button: "Jeter le pont sur Bluesky"
+  instruction: "Sur la page qui s'ouvre, appuyez sur <strong>Suivre</strong>. C'est tout."
+  toggle: "Je veux d'abord vérifier mon compte"
+  label: "Votre nom ou votre @ sur Bluesky"
+  check: "Vérifier"
+  note: "Ce que vous tapez est cherché dans l'annuaire public de Bluesky, comme une recherche dans l'application."
+  accounts_found: "Comptes trouvés"
+
+  # Script (assets/js/bridge.js). {handle} and {page} are filled in by the script.
+  js:
+    fallback: "Vous pouvez quand même jeter le pont avec le bouton ci-dessus."
+    empty: "Tapez votre nom ou votre @ sur Bluesky."
+    searching: "Recherche…"
+    not_found: "Nous n'avons pas trouvé @{handle}. Vérifiez le @, ou commencez à taper votre nom et choisissez votre photo dans la liste."
+    unreachable: "Impossible de joindre Bluesky pour le moment."
+    checking: "Vérification du compte…"
+    check_failed: "Nous n'avons pas pu vérifier le compte pour le moment."
+    address_label: "Votre adresse sur le Fédivers :"
+    original_address_label: "Adresse d'origine sur le Fédivers :"
+    fediverse_status: "C'est un compte du Fédivers qui apparaît déjà sur Bluesky grâce au pont. Rien à faire."
+    bridged: "Ce compte est déjà relié par le pont. Rien d'autre à faire."
+    # "Ce compte n'est" + emphasized "pas encore" + "relié par le pont."
+    not_bridged_before: "Ce compte n'est "
+    not_bridged_em: "pas encore"
+    not_bridged_after: " relié par le pont."
+    copy: "Copier l'adresse"
+    copied: "Copié !"
+    copy_failed: "Échec de la copie"
+    ask_prefix: "Ce n'est pas votre compte ? "
+    ask_link: "Demandez-lui sur Bluesky"
+    ask_text: "Bonjour @{handle} ! Beaucoup de gens sur le Fédivers aimeraient vous suivre ! Il suffit de suivre @ap.brid.gy pour relier votre compte. Plus d'infos : {page}"
